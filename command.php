@@ -631,6 +631,22 @@ class CommandHandler {
             return false;
         }
 
+        // The manager can skip a task and still exit successfully. Read the current
+        // state per command because this bot stays running across interaction toggles.
+        $interactionFile = dirname(__DIR__, 2) . '/lib/chim_interaction.php';
+        if (is_file($interactionFile)) {
+            try {
+                require_once $interactionFile;
+                if (!chimInteractionState()['enabled']) {
+                    $this->sendMessage("CHIM interactions are off. Command skipped.");
+                    return false;
+                }
+            } catch (Throwable $e) {
+                $this->sendMessage("Could not check CHIM interaction status. Command skipped.");
+                return false;
+            }
+        }
+
         // Handle encounter command special processing (future API call scaffold)
         if ($type === 'encounter') {
             // Call the encounter API handler and check if successful
