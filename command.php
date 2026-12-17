@@ -314,12 +314,13 @@ class CommandHandler {
     }
 
     /**
-     * Normalizes a chat command message by removing the command prefix if required and validating its format.
+     * Returns moderation commands unchanged and strips the configured prefix from other commands when present.
      *
-     * Returns the normalized command string if valid, or false if the message does not conform to the expected command format or prefix requirements. Moderation commands are returned unchanged.
+     * With a required prefix, returns the remainder for later syntax checks.
+     * With an optional prefix, the remainder must start with letters followed by a colon.
      *
      * @param string $message The raw chat message to normalize.
-     * @return string|false The normalized command string, or false if invalid.
+     * @return string|false The resulting message, or false if the required prefix or optional-mode command type is missing.
      */
     private function normalizeCommand($message) {
         $lowercaseMessage = strtolower($message);

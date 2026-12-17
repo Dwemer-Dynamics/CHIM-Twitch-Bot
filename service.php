@@ -162,7 +162,7 @@ while (true) {
     }
 }
 
-/****
+/**
  * Connects to Twitch IRC, authenticates, joins a channel, and processes chat messages in a loop.
  *
  * Establishes a non-blocking socket connection to the Twitch IRC server, performs authentication, and joins the specified channel. Initializes the CommandHandler to process incoming chat messages and commands. Handles PING/PONG keepalive, parses user messages with moderator and subscriber status, and delegates command parsing to the CommandHandler. Monitors connection health and exits on connection loss or inactivity.
@@ -305,7 +305,9 @@ function runBot($server, $port, $username, $oauth, $channel)
 /**
  * Determines whether a user is permitted to execute bot commands based on blacklist, whitelist, moderator, and subscriber status.
  *
- * Evaluates user permissions according to the current configuration: blacklisted users (except the channel owner) are always blocked; channel owner and moderators are always allowed unless blacklisted; if whitelist mode is enabled, only whitelisted users (plus owner/mods) are allowed; mods-only and subs-only modes further restrict access as configured.
+ * The owner always has access. The blacklist blocks everyone else on it, including moderators.
+ * Remaining moderators are allowed. For other users, whitelist mode decides access by membership.
+ * Mods-only and subscribers-only restrictions apply only when whitelist mode is off.
  *
  * @param string $user The username to check.
  * @param bool $isMod Whether the user is a moderator.
